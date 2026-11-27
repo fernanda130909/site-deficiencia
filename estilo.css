@@ -1,0 +1,213 @@
+/* =========================================
+   1. VARIÁVEIS DE TEMA E ACESSIBILIDADE
+   ========================================= */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --surface: #f4f4f6;
+  --primary: #0b4f6c;
+  --primary-hover: #08384d;
+  --primary-text: #ffffff;
+  --border: #333333;
+  --font-scale: 1;
+}
+
+/* Tema de Alto Contraste */
+body.alto-contraste {
+  --bg: #000000;
+  --text: #ffff00;
+  --surface: #121212;
+  --primary: #ffff00;
+  --primary-hover: #e6e600;
+  --primary-text: #000000;
+  --border: #ffff00;
+}
+
+/* =========================================
+   2. CONFIGURAÇÕES GERAIS E TIPOGRAFIA
+   ========================================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* =========================================
+   3. FOCO E NAVEGAÇÃO POR TECLADO
+   ========================================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: var(--primary-text);
+  padding: 12px 18px;
+  z-index: 1000;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   4. ESTRUTURA E CABEÇALHO
+   ========================================= */
+header, main, footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+header {
+  border-bottom: 2px solid var(--border);
+}
+
+header h1 {
+  margin: 16px 0 8px 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.barra-acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   5. BOTÕES E NAVEGAÇÃO
+   ========================================= */
+button {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  border: 2px solid var(--border);
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+nav {
+  margin-top: 20px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a, section a {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+nav a:hover, section a:hover {
+  opacity: 0.8;
+}
+
+/* =========================================
+   6. SEÇÕES DE CONTEÚDO E FORMULÁRIO
+   ========================================= */
+section {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+section ul {
+  padding-left: 20px;
+}
+
+section li {
+  margin-bottom: 8px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+}
+
+.form-acoes {
+  margin-top: 20px;
+}
+
+#mensagem-status {
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+/* =========================================
+   7. RODAPÉ
+   ========================================= */
+footer {
+  border-top: 2px solid var(--border);
+  text-align: center;
+  font-size: 0.95rem;
+}

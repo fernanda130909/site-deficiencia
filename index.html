@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Acessível — Conteúdo Inclusivo</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --surface: #f4f4f6;
+      --primary: #0b4f6c;
+      --primary-text: #ffffff;
+      --border: #333333;
+      --font-scale: 1;
+    }
+
+    body.alto-contraste {
+      --bg: #000000;
+      --text: #ffff00;
+      --surface: #121212;
+      --primary: #ffff00;
+      --primary-text: #000000;
+      --border: #ffff00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: calc(18px * var(--font-scale));
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 12px 18px;
+      z-index: 1000;
+      font-weight: bold;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    header, nav, main, footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+    }
+
+    .barra-acessibilidade {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border: 2px solid var(--border);
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    nav a {
+      color: var(--text);
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+    }
+
+    #mensagem-status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header role="banner">
+    <div class="barra-acessibilidade" role="region" aria-label="Controles de acessibilidade">
+      <button type="button" id="btn-contraste" aria-pressed="false">Ativar alto contraste</button>
+      <button type="button" id="btn-aumentar">Aumentar texto</button>
+      <button type="button" id="btn-diminuir">Diminuir texto</button>
+    </div>
+
+    <h1>Portal Acessível</h1>
+    <p>Informações estruturadas para leitura por teclado, leitores de tela e baixa visão.</p>
+
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#sobre">Sobre o projeto</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#contato">Fale conosco</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" role="main" tabindex="-1">
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre o projeto</h2>
+      <p>
+        Este modelo usa marcação semântica, títulos em ordem lógica, links descritivos e
+        controles simples para facilitar a navegação sem depender apenas da visão.
+      </p>
+      <img
+        src="ilustracao-leitura.png"
+        alt="Pessoa lendo um texto em um laptop usando apoio de áudio e ampliação de tela."
+      />
+    </section>
+
+    <section id="recursos" aria-labelledby="titulo-recursos">
+      <h2 id="titulo-recursos">Recursos incluídos</h2>
+      <ul>
+        <li>Atalho para saltar direto ao conteúdo principal ao pressionar Tab.</li>
+        <li>Alternância entre tema padrão e alto contraste.</li>
+        <li>Ajuste de tamanho de fonte sem quebrar o layout.</li>
+      </ul>
+      <p>
+        Leia mais sobre boas práticas na
+        <a href="https://support.google.com/sites/answer/7529116?hl=pt-BR">Central de Ajuda do Google Sites</a>.
+      </p>
+    </section>
+
+    <section id="contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Fale conosco</h2>
+      <form id="form-contato">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" required autocomplete="name" />
+
+        <label for="email">Seu e-mail</label>
+        <input id="email" name="email" type="email" required autocomplete="email" />
+
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+        <div style="margin-top: 16px;">
+          <button type="submit">Enviar mensagem</button>
+        </div>
+
+        <div id="mensagem-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Portal Acessível — Desenvolvido com foco em inclusão digital.</p>
+  </footer>
+
+  <script>
+    const btnContraste = document.getElementById('btn-contraste');
+    const btnAumentar = document.getElementById('btn-aumentar');
+    const btnDiminuir = document.getElementById('btn-diminuir');
+    const form = document.getElementById('form-contato');
+    const statusBox = document.getElementById('mensagem-status');
+
+    let escala = 1;
+
+    btnContraste.addEventListener('click', () => {
+      const ativo = document.body.classList.toggle('alto-contraste');
+      btnContraste.setAttribute('aria-pressed', String(ativo));
+      btnContraste.textContent = ativo ? 'Desativar alto contraste' : 'Ativar alto contraste';
+    });
+
+    btnAumentar.addEventListener('click', () => {
+      escala = Math.min(1.6, +(escala + 0.1).toFixed(1));
+      document.documentElement.style.setProperty('--font-scale', escala);
+    });
+
+    btnDiminuir.addEventListener('click', () => {
+      escala = Math.max(0.9, +(escala - 0.1).toFixed(1));
+      document.documentElement.style.setProperty('--font-scale', escala);
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      statusBox.textContent = `Obrigado, ${nome}. Sua mensagem foi registrada para envio.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+<link rel="stylesheet" href="style.css" />
